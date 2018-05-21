@@ -59,10 +59,10 @@ hyperv.cluster.csv.state;[{#CLUSTER}] CSV {#NAME} state
 Template for monitoring node from Microsoft Failover cluster with Hyper-V role or standalone Hyper-V.  
 **Items:**  
 Key;Type;Name;Description  
-hyperv.hv.stat.totalcores;int;Server Total cores  
-hyperv.hv.stat.totalmemories;int;Server Total memory  
-hyperv.hv.stat.vmusedcores;int;VM used cores  
-hyperv.hv.stat.vmusedmemory;int;VM used memory  
+hyperv.hv.stat.totalcores;int;Total cores  
+hyperv.hv.stat.totalmemories;int;Total memory  
+hyperv.hv.stat.vmusedcores;int;VM assigned vCPUs  
+hyperv.hv.stat.vmusedmemory;int;VM assigned memory  
 hyperv.hv.stat.vcpuratio;int;hyperv.hv.stat.totalvcpu/hyperv.hv.stat.vmusedcores  
 hyperv.hv.service.vmms;service status;Hyper-v Virtual Machine Manager service  
 hyperv.hv.stat.version;text;Hyper-v version  
@@ -70,6 +70,10 @@ hyperv.hv.stat.latestupdate;text;Hyper-v latest update
 hyperv.hv.stat.vmcount;text;Hyper-v VM Count  
 hyperv.hv.stat.vmcountok;text;HyperV VMs OK  
 hyperv.hv.stat.vmcountnothealth;text;HyperV VMs Critical  
+hyperv.hv.stat.vmcountonline;text;HyperV VMs Online
+hyperv.hv.stat.vmcountoffline;text;HyperV VMs Offine
+
+CPU
 perf_counter[\Hyper-V Hypervisor Virtual Processor(_Total)\% Guest Run Time];Hyper-V Virtual CPU Guest Runtime %  
 perf_counter[\Hyper-V Hypervisor Virtual Processor(_Total)\% Hypervisor Run Time];Hyper-V Virtual CPU Hypervisor Runtime %  	
 perf_counter[\Hyper-V Hypervisor Virtual Processor(_Total)\% Remote Run Time];Hyper-V Virtual CPU Remote Runtime %  
@@ -80,6 +84,10 @@ perf_counter[\Hyper-V Hypervisor\Virtual Processors];HyperV Number of Virtual CP
 perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Guest Run Time];HyperV Logical CPU Guest Runtime %  
 perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Hypervisor Run Time];HyperV Logical CPU Hypervisor Runtime %  
 perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Idle Time];HyperV Logical CPU Idle Runtime %  
+
+Cluster
+hyperv.hv.node.maintenancemode; maintenance mode
+hyperv.hv.node.state: Node state
 
 perf_disk for Hyper-V Hypervisor?
 
@@ -106,34 +114,25 @@ hyperv.vm.name; Name
 hyperv.vm.description; Description  
 hyperv.vm.states; VM state (0 - Unknown  (Default)
 The state of the VM could not be determined.
-
 2 - Enabled
 The VM is running.
-
 3 - Disabled
 The VM is turned off.
-
 32768 - Paused
 The VM is paused.
-
 32769 - Suspended
 The VM is in a saved state.
-
 32770 - Starting
 The VM is starting.
-
 32773 - Saving
 The VM is saving its state.
-
 32774 - Stopping
 The VM is turning off.
-
 32776 - Pausing
 The VM is pausing.
-
 32777 - Resuming
 The VM is resuming from a paused state.)
 
 hyperv.vm.currenthost; Current HV Host  
 hyperv.vm.heartbeat;[{#CLUSTER}] VM {#NAME} heartbeat
-
+hyperv.vm.maintenancemode; [{#CLUSTER}] VM {#NAME} maintenance mode
