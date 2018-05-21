@@ -34,6 +34,26 @@ Template: Template Microsoft Hyper-V Vm
   
 ## Template Microsoft Hyper-V Cluster  
 Template for monitoring Microsoft Failover cluster with Hyper-V role.  
+Items:
+hyperv.cluster.stat.totalcores;int;Total cores  
+hyperv.cluster.stat.totalmemories;int;Total memory  
+hyperv.cluster.stat.vmusedcores;int;VM used cores  
+hyperv.cluster.stat.vmusedmemory;int;VM used memory  
+hyperv.cluster.stat.vcpuratio;int;hyperv.hv.stat.totalvcpu/hyperv.hv.stat.vmusedcores  
+hyperv.cluster.stat.version;text;Hyper-v version  
+hyperv.cluster.stat.vmcount;text;Hyper-v VM Count  
+hyperv.cluster.stat.vmcountok;text;HyperV VMs OK  
+hyperv.cluster.stat.vmcountnothealth;text;HyperV VMs Critical  
+hyperv.cluster.state;text;Cluster state
+
+hyperv.cluster.csv.totalspace;[{#CLUSTER}] CSV {#NAME} total space
+hyperv.cluster.csv.freespace; [{#CLUSTER}] CSV {#NAME} free space (%)
+hyperv.cluster.csv.freespacepercent;[{#CLUSTER}] CSV {#NAME} free space (%)
+hyperv.cluster.csv.maintenance;[{#CLUSTER}] CSV {#NAME} maintenance mode
+hyperv.cluster.csv.state;[{#CLUSTER}] CSV {#NAME} state
+
+
+
 
 ## Template Microsoft Hyper-V Hypervisor  
 Template for monitoring node from Microsoft Failover cluster with Hyper-V role or standalone Hyper-V.  
@@ -84,7 +104,36 @@ hyperv.vm.stat.memoryassigned;Physical memory assigned
 hyperv.vm.stat.IntegrationServicesVersion; Integration Services version  
 hyperv.vm.name; Name  
 hyperv.vm.description; Description  
-hyperv.vm.status; VM Status  
-hyperv.vm.currenthost; Current HV Host  
+hyperv.vm.states; VM state (0 - Unknown  (Default)
+The state of the VM could not be determined.
 
+2 - Enabled
+The VM is running.
+
+3 - Disabled
+The VM is turned off.
+
+32768 - Paused
+The VM is paused.
+
+32769 - Suspended
+The VM is in a saved state.
+
+32770 - Starting
+The VM is starting.
+
+32773 - Saving
+The VM is saving its state.
+
+32774 - Stopping
+The VM is turning off.
+
+32776 - Pausing
+The VM is pausing.
+
+32777 - Resuming
+The VM is resuming from a paused state.)
+
+hyperv.vm.currenthost; Current HV Host  
+hyperv.vm.heartbeat;[{#CLUSTER}] VM {#NAME} heartbeat
 
