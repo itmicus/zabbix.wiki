@@ -37,6 +37,7 @@ Template for monitoring Microsoft Failover cluster with Hyper-V role.
 
 ## Template Microsoft Hyper-V Hypervisor  
 Template for monitoring node from Microsoft Failover cluster with Hyper-V role or standalone Hyper-V.  
+**Items:**  
 Key;Type;Name;Description  
 hyperv.hv.stat.totalcores;int;Server Total cores  
 hyperv.hv.stat.totalmemories;int;Server Total memory  
@@ -60,12 +61,14 @@ perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Guest Run Time];Hyp
 perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Hypervisor Run Time];HyperV Logical CPU Hypervisor Runtime %  
 perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Idle Time];HyperV Logical CPU Idle Runtime %  
 
+perf_disk for Hyper-V Hypervisor?
+
 **LLD**  
-Name: hyperv[discover, hv.network]   
+Name: hyperv[discover, hv.vswitch]   
 Type: Zabbix agent (Active)  
 Description: Discover virtual switch on host 
 Period: 1d  
-Item prototype:
+**Item prototype**:
 wmi.get[root\cimv2,select BytesReceivedPersec from Win32_PerfFormattedData_Tcpip_NetworkInterface where Name='{#PHYSICAL_NETWORK_NAME_PERF}']; Network Interface "{#PHYSICAL_NETWORK_NAME}" Incoming Bytes/sec  
 wmi.get[root\cimv2,select BytesSentPersec from Win32_PerfFormattedData_Tcpip_NetworkInterface where Name='{#PHYSICAL_NETWORK_NAME_PERF}'];Network Interface "{#PHYSICAL_NETWORK_NAME}" Outbound Bytes/sec  
 wmi.get[root\cimv2,select BytesTotalPersec from Win32_PerfFormattedData_Tcpip_NetworkInterface where Name='{#PHYSICAL_NETWORK_NAME_PERF}'];Network Interface "{#PHYSICAL_NETWORK_NAME}" Total Bytes/sec  
@@ -74,3 +77,14 @@ last("wmi.get[root\cimv2,select CurrentBandwidth from Win32_PerfFormattedData_Tc
 
 ## Template Microsoft Hyper-V VMs  
 Template for monitoring each VM in cluster or standalone. 
+hyperv.vm.stat.cpu; Count CPU  
+hyperv.vm.stat.memorymin; Physical memory minimal  
+hyperv.vm.stat.memorymax;Physical memory maxmimum  
+hyperv.vm.stat.memoryassigned;Physical memory assigned  
+hyperv.vm.stat.IntegrationServicesVersion; Integration Services version  
+hyperv.vm.name; Name  
+hyperv.vm.description; Description  
+hyperv.vm.status; VM Status  
+hyperv.vm.currenthost; Current HV Host  
+
+
