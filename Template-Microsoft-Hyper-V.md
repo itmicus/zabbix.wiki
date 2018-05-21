@@ -109,7 +109,9 @@ hyperv.vm.stat.cpu; Count CPU
 hyperv.vm.stat.memorymin; Physical memory minimal  
 hyperv.vm.stat.memorymax;Physical memory maxmimum  
 hyperv.vm.stat.memoryassigned;Physical memory assigned  
-hyperv.vm.stat.IntegrationServicesVersion; Integration Services version  
+hyperv.vm.stat.memorydemand;Physical memory demand
+hyperv.vm.stat.memorystatus;Physical memory status
+hyperv.vm.stat.IntegrationServices; Integration Services version  
 hyperv.vm.name; Name  
 hyperv.vm.description; Description  
 hyperv.vm.states; VM state (0 - Unknown  (Default)
@@ -132,7 +134,8 @@ The VM is turning off.
 The VM is pausing.
 32777 - Resuming
 The VM is resuming from a paused state.)
-
+hyperv.vm.ReplicationState : Disabled
+hyperv.vm.Generation       : 2
 hyperv.vm.currenthost; Current HV Host  
 hyperv.vm.heartbeat;[{#CLUSTER}] VM {#NAME} heartbeat
 hyperv.vm.maintenancemode; [{#CLUSTER}] VM {#NAME} maintenance mode
