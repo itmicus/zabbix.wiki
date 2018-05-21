@@ -139,3 +139,22 @@ hyperv.vm.Generation       : 2
 hyperv.vm.currenthost; Current HV Host  
 hyperv.vm.heartbeat;[{#CLUSTER}] VM {#NAME} heartbeat
 hyperv.vm.maintenancemode; [{#CLUSTER}] VM {#NAME} maintenance mode
+
+State                       : Running
+IntegrationServicesState    : Up to date
+OperationalStatus           : {Ok}
+PrimaryOperationalStatus    : Ok
+SecondaryOperationalStatus  :
+StatusDescriptions          : {Operating normally}
+PrimaryStatusDescription    : Operating normally
+SecondaryStatusDescription  :
+Status                      : Operating normally
+Heartbeat                   : OkApplicationsHealthy
+ReplicationState            : Disabled
+ReplicationHealth           : NotApplicable
+ReplicationMode             : None
+IntegrationServicesVersion  : 6.3.9600.18907
+ComputerName                👍 Version                     : 5.0
+Notes                       : 
+Generation                  : 2
+VMName: ts-kit02
