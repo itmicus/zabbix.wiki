@@ -59,31 +59,33 @@ hyperv.cluster.csv.state;[{#CLUSTER}] CSV {#NAME} state
 Template for monitoring node from Microsoft Failover cluster with Hyper-V role or standalone Hyper-V.  
 **Items:**  
 Key;Type;Name;Description  
-hyperv.hv.stat.totalcores;int;Total cores  
-hyperv.hv.stat.totalmemories;int;Total memory  
-hyperv.hv.stat.vmusedcores;int;VM assigned vCPUs  
-hyperv.hv.stat.vmusedmemory;int;VM assigned memory  
-hyperv.hv.stat.vcpuratio;int;hyperv.hv.stat.totalvcpu/hyperv.hv.stat.vmusedcores  
-hyperv.hv.service.vmms;service status;Hyper-v Virtual Machine Manager service  
-hyperv.hv.stat.version;text;Hyper-v version  
-hyperv.hv.stat.latestupdate;text;Hyper-v latest update  
-hyperv.hv.stat.vmcount;text;Hyper-v VM Count  
-hyperv.hv.stat.vmcountok;text;HyperV VMs OK  
-hyperv.hv.stat.vmcountnothealth;text;HyperV VMs Critical  
-hyperv.hv.stat.vmcountonline;text;HyperV VMs Online
-hyperv.hv.stat.vmcountoffline;text;HyperV VMs Offine
-
-CPU
-perf_counter[\Hyper-V Hypervisor Virtual Processor(_Total)\% Guest Run Time];Hyper-V Virtual CPU Guest Runtime %  
-perf_counter[\Hyper-V Hypervisor Virtual Processor(_Total)\% Hypervisor Run Time];Hyper-V Virtual CPU Hypervisor Runtime %  	
-perf_counter[\Hyper-V Hypervisor Virtual Processor(_Total)\% Remote Run Time];Hyper-V Virtual CPU Remote Runtime %  
-perf_counter[\Hyper-V Hypervisor Virtual Processor(_Total)\% Total Run Time];Hyper-V Virtual CPU Total Runtime %  
-perf_counter[\Hyper-V Hypervisor\Logical Processors];HyperV Number of Logical CPUs  
-perf_counter[\Hyper-V Hypervisor\Partitions];HyperV Number of Partitions (VMs)  
-perf_counter[\Hyper-V Hypervisor\Virtual Processors];HyperV Number of Virtual CPUs  
-perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Guest Run Time];HyperV Logical CPU Guest Runtime %  
-perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Hypervisor Run Time];HyperV Logical CPU Hypervisor Runtime %  
-perf_counter[\Hyper-V Hypervisor Logical Processor(_Total)\% Idle Time];HyperV Logical CPU Idle Runtime %  
+Hyper-V Logical CPU Context Switching /sec;wmi.get[root\cimv2, select ContextSwitchesPersec FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorLogicalProcessor]  
+Hyper-V Logical CPU Guest Runtime %;wmi.get[root\cimv2, select PercentGuestRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorLogicalProcessor]  
+Hyper-V Logical CPU Hypervisor Runtime %;wmi.get[root\cimv2, select PercentHypervisorRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorLogicalProcessor]  
+Hyper-V Logical CPU Idle Runtime %;wmi.get[root\cimv2, select PercentIdleTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorLogicalProcessor]  
+Hyper-V Logical Processors;wmi.get[root\cimv2, select LogicalProcessors FROM Win32_PerfFormattedData_HvStats_HyperVHypervisor]  
+Hyper-V Root CPU Guest Runtime %;wmi.get[root\cimv2, select PercentGuestRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorRootVirtualProcessor]  
+Hyper-V Root CPU Hypervisor Runtime %;wmi.get[root\cimv2, select PercentHypervisorRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorRootVirtualProcessor]  
+Hyper-V Root CPU Remote Runtime %;wmi.get[root\cimv2, select PercentRemoteRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorRootVirtualProcessor]  
+Hyper-V Root CPU Total Runtime %;wmi.get[root\cimv2, select PercentTotalRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorRootVirtualProcessor]  
+Hyper-V vCPU ratio;hyperv.hv.vcpuratio  
+Hyper-V Virtual CPU Guest Runtime %;wmi.get[root\cimv2, select PercentGuestRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorVirtualProcessor]  
+Hyper-V Virtual CPU Hypervisor Runtime %;wmi.get[root\cimv2, select PercentHypervisorRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorVirtualProcessor]  
+Hyper-V Virtual CPU Remote Runtime %;wmi.get[root\cimv2, select PercentRemoteRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorVirtualProcessor]  
+Hyper-V Virtual CPU Total Runtime %;wmi.get[root\cimv2, select PercentTotalRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorVirtualProcessor]  
+Hyper-v Virtual Machine Manager service;service_state[vmms]  
+Hyper-V Virtual Processors;wmi.get[root\cimv2, select VirtualProcessors FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorPartition]  
+Hyper-V VMs count;wmi.get[root\cimv2, select Partitions FROM Win32_PerfFormattedData_HvStats_HyperVHypervisor]  
+Hyper-V VMs Physical Pages Allocated;wmi.get[root\cimv2, select PhysicalPagesAllocated FROM Win32_PerfFormattedData_VidPerfProvider_HyperVVMVidPartition WHERE Name='_Total']  
+VMs Critical;wmi.get[root\cimv2, select HealthCritical FROM Win32_PerfRawData_VmmsVirtualMachineStats_HyperVVirtualMachineHealthSummary]  
+VMs Health Ok;wmi.get[root\cimv2, select HealthOk FROM Win32_PerfRawData_VmmsVirtualMachineStats_HyperVVirtualMachineHealthSummary]  
+VMs Online;hyperv.hv.vmsonline  
+VMs Physical Memory assigned;hyperv.hv.vmsassignedmemory  
+Hyper-V Host statistics: VMs Physical Memory assigned;hyperv.hv.stat.vmsmemoryassigned  
+Hyper-V Host statistics: VMs Physical Memory maximum;hyperv.hv.stat.vmsmemorymaximum  
+Hyper-V Host statistics: VMs Physical Memory minimum;hyperv.hv.stat.vmsmemoryminimum  
+VMs physical memory ratio;hyperv.hv.vmscramratio  
+VMs used physical memory %;hyperv.hv.vmsmemorypercent  
 
 Cluster
 hyperv.hv.node.maintenancemode; maintenance mode
