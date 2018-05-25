@@ -58,34 +58,34 @@ hyperv.cluster.csv.state;[{#CLUSTER}] CSV {#NAME} state
 ## Template Microsoft Hyper-V Hypervisor  
 Template for monitoring node from Microsoft Failover cluster with Hyper-V role or standalone Hyper-V.  
 **Items:**  
-Key;Type;Name;Description  
-Hyper-V Logical CPU Context Switching /sec;wmi.get[root\cimv2, select ContextSwitchesPersec FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorLogicalProcessor]  
-Hyper-V Logical CPU Guest Runtime %;wmi.get[root\cimv2, select PercentGuestRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorLogicalProcessor]  
-Hyper-V Logical CPU Hypervisor Runtime %;wmi.get[root\cimv2, select PercentHypervisorRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorLogicalProcessor]  
-Hyper-V Logical CPU Idle Runtime %;wmi.get[root\cimv2, select PercentIdleTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorLogicalProcessor]  
-Hyper-V Logical Processors;wmi.get[root\cimv2, select LogicalProcessors FROM Win32_PerfFormattedData_HvStats_HyperVHypervisor]  
-Hyper-V Root CPU Guest Runtime %;wmi.get[root\cimv2, select PercentGuestRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorRootVirtualProcessor]  
-Hyper-V Root CPU Hypervisor Runtime %;wmi.get[root\cimv2, select PercentHypervisorRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorRootVirtualProcessor]  
-Hyper-V Root CPU Remote Runtime %;wmi.get[root\cimv2, select PercentRemoteRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorRootVirtualProcessor]  
-Hyper-V Root CPU Total Runtime %;wmi.get[root\cimv2, select PercentTotalRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorRootVirtualProcessor]  
-Hyper-V vCPU ratio;hyperv.hv.vcpuratio  
-Hyper-V Virtual CPU Guest Runtime %;wmi.get[root\cimv2, select PercentGuestRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorVirtualProcessor]  
-Hyper-V Virtual CPU Hypervisor Runtime %;wmi.get[root\cimv2, select PercentHypervisorRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorVirtualProcessor]  
-Hyper-V Virtual CPU Remote Runtime %;wmi.get[root\cimv2, select PercentRemoteRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorVirtualProcessor]  
-Hyper-V Virtual CPU Total Runtime %;wmi.get[root\cimv2, select PercentTotalRunTime FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorVirtualProcessor]  
-Hyper-v Virtual Machine Manager service;service_state[vmms]  
-Hyper-V Virtual Processors;wmi.get[root\cimv2, select VirtualProcessors FROM Win32_PerfFormattedData_HvStats_HyperVHypervisorPartition]  
-Hyper-V VMs count;wmi.get[root\cimv2, select Partitions FROM Win32_PerfFormattedData_HvStats_HyperVHypervisor]  
-Hyper-V VMs Physical Pages Allocated;wmi.get[root\cimv2, select PhysicalPagesAllocated FROM Win32_PerfFormattedData_VidPerfProvider_HyperVVMVidPartition WHERE Name='_Total']  
-VMs Critical;wmi.get[root\cimv2, select HealthCritical FROM Win32_PerfRawData_VmmsVirtualMachineStats_HyperVVirtualMachineHealthSummary]  
-VMs Health Ok;wmi.get[root\cimv2, select HealthOk FROM Win32_PerfRawData_VmmsVirtualMachineStats_HyperVVirtualMachineHealthSummary]  
-VMs Online;hyperv.hv.vmsonline  
-VMs Physical Memory assigned;hyperv.hv.vmsassignedmemory  
-Hyper-V Host statistics: VMs Physical Memory assigned;hyperv.hv.stat.vmsmemoryassigned  
-Hyper-V Host statistics: VMs Physical Memory maximum;hyperv.hv.stat.vmsmemorymaximum  
-Hyper-V Host statistics: VMs Physical Memory minimum;hyperv.hv.stat.vmsmemoryminimum  
-VMs physical memory ratio;hyperv.hv.vmscramratio  
-VMs used physical memory %;hyperv.hv.vmsmemorypercent  
+Hyper-V Logical CPU Context Switching /sec
+Hyper-V Logical CPU Guest Runtime %
+Hyper-V Logical CPU Hypervisor Runtime %
+Hyper-V Logical CPU Idle Runtime %
+Hyper-V Logical Processors
+Hyper-V Root CPU Guest Runtime %
+Hyper-V Root CPU Hypervisor Runtime %
+Hyper-V Root CPU Remote Runtime %
+Hyper-V Root CPU Total Runtime %
+Hyper-V vCPU ratio
+Hyper-V Virtual CPU Guest Runtime %
+Hyper-V Virtual CPU Hypervisor Runtime %
+Hyper-V Virtual CPU Remote Runtime %
+Hyper-V Virtual CPU Total Runtime %
+Hyper-v Virtual Machine Manager service
+Hyper-V Virtual Processors
+Hyper-V VMs count
+Hyper-V VMs Physical Pages Allocated
+VMs Critical
+VMs Health Ok
+VMs Online
+VMs Physical Memory assigned
+Hyper-V Host statistics: VMs Physical Memory assigned
+Hyper-V Host statistics: VMs Physical Memory maximum
+Hyper-V Host statistics: VMs Physical Memory minimum
+VMs physical memory ratio
+VMs used physical memory %
+
 
 Cluster
 hyperv.hv.node.maintenancemode; maintenance mode
