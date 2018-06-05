@@ -26,10 +26,14 @@ Module Requirements
 Windows PowerShell 5.0 or higher  
 .NET Framework 4.0 or higher  
 
-install:  
+install:    
+Install-Module -Name PSPKI  
 
-download from https://www.powershellgallery.com/packages/PSPKI/  
-run ad Adminsitrator PowerShell  
-Set-ExecutionPolicy -ExecutionPolicy Bypass  
-Import-Module -Name C:\pspki-v3.3.0.0\PSPKI  
+if Server work behind proxy:  
+netsh winhttp import proxy source=ie  
+and (if you need to be authenticated on that proxy server)  
+$webclient=New-Object System.Net.WebClient  
+$creds=Get-Credential  
+$webclient.Proxy.Credentials=$creds  
+Install-Module -Name PSPKI  
 
