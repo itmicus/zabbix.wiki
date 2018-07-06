@@ -28,3 +28,26 @@ KDC - Key Distribution Center (Kerberos)
 LDAP
 DNS
 Group Policy
+
+
+
+ ### A list of performance metrics you should monitor are:
+ Distributed File System Service
+ DNS Server Service
+ Filer Replication Service
+ Intersite Messaging Service
+ Kerberos Key Distribution Service
+ Windows Time Service
+ DNS Client Service
+ Security Accounts Manager Service
+ Server Service
+ Workstation Service
+ Remote Procedure Call (RPC) Service
+ Net Logon Service
+ LDAP Version Script
+ LDAP Active Threads
+ LDAP Bind Time
+ LDAP Client Sessions
+ Directory Service Threads in Use
+ Address Book Client Sessions
+ Directory Service Notify Queue Size
