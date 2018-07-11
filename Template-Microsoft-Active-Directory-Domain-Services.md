@@ -7,7 +7,66 @@ AD performance - wmi.get
 AD services: "ADWS","BITS","CertPropSvc","CryptSvc","Dfs","DFSR","DNS","Dnscache","eventlog","gpsvc","kdc","LanmanServer","LanmanWorkstation","Netlogon","NTDS","NtFrs","RpcEptMapper","RpcSs","SamSs","W32Time"
 
 DNS
-Checks the SRV DNS records for _ldap.tcp.domainname and _kerberos.tcp.domainname
+Checks the SRV DNS records for
+_ldap.tcp.domainname 
+_kerberos.tcp.domainname
+
+1. PDC
+
+SRV
+
+_ldap._tcp.pdc._msdcs.<DnsDomainName>
+
+One per domain
+
+2. GC
+
+SRV
+
+_ldap._tcp.gc._msdcs.<DnsForestName>
+
+At least one per forest
+
+3. KDC
+
+SRV
+
+_kerberos._tcp.dc._msdcs.<DnsDomainName>
+
+At least one per domain
+
+4. DC
+
+SRV
+
+_ldap._tcp.dc._msdcs.<DnsDomainName>
+
+At least one per domain
+
+ 5	
+A
+
+<DomainControllerFQDN>
+
+One per domain controller (domain controllers that have multiple IP addresses can have more than one A resource record)
+
+6. GcIpAddress
+
+A
+
+gc._msdcs.<DnsForestName>
+
+At least one per forest
+
+7. DsaCname
+
+CNAME
+
+<DsaGUID>._msdcs.<DnsForestName>
+
+One per domain controller
+
+
 
 Runs NLTest /Query and checks the output for "Success"
 
