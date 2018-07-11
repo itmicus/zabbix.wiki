@@ -1,12 +1,12 @@
 Monitoring Domain controller:
 
-OS and Hardware - template os windows active
+# OS and Hardware - template os windows active
 
-AD performance - wmi.get
+# AD performance - wmi.get
 
-AD services: "ADWS","BITS","CertPropSvc","CryptSvc","Dfs","DFSR","DNS","Dnscache","eventlog","gpsvc","kdc","LanmanServer","LanmanWorkstation","Netlogon","NTDS","NtFrs","RpcEptMapper","RpcSs","SamSs","W32Time"
+# AD services: "ADWS","BITS","CertPropSvc","CryptSvc","Dfs","DFSR","DNS","Dnscache","eventlog","gpsvc","kdc","LanmanServer","LanmanWorkstation","Netlogon","NTDS","NtFrs","RpcEptMapper","RpcSs","SamSs","W32Time"
 
-DNS
+# DNS
 Checks the SRV DNS records for
 _ldap.tcp.domainname 
 _kerberos.tcp.domainname
@@ -80,19 +80,19 @@ One per domain controller
 Allows a client to locate any domain controller in the forest by looking up an A record. The only information that is known about the domain controller is the GUID of the directory system agent (also known as the "DSA") object for the domain controller and the name of the forest in which the domain controller is located. This record is used to facilitate renaming a domain controller.
 
 
-Runs NLTest /Query and checks the output for "Success"
+# Runs NLTest /Query and checks the output for "Success"
 
-Runs DCDiag -a and checks the output for "failed"
+# Runs DCDiag -a and checks the output for "failed"
 
-Runs RepAdmin /showrepl and checks each replication for the "Number of Failures" count being > 0
+# Runs RepAdmin /showrepl and checks each replication for the "Number of Failures" count being > 0
 
-Performs a Ping against each listed DC
+# Performs a Ping against each listed DC
 
-Tests that common AD ports respond locally: (53,88,135,139,389,445,464,636,3268,3269,9389) (Test-netconnection -ComputerName $env:COMPUTERNAME -Port $_).TcpTestSucceeded 
+# Tests that common AD ports respond locally: (53,88,135,139,389,445,464,636,3268,3269,9389) (Test-netconnection -ComputerName $env:COMPUTERNAME -Port $_).TcpTestSucceeded 
 
-check fsmo roles
+# check fsmo roles
 
-eventlog AD
+# eventlog AD
 
 Global Catalog
 KDC - Key Distribution Center (Kerberos)
